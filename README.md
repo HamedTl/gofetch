@@ -8,7 +8,7 @@ resource management, and reliable file downloads.
 
 ## Project Status
 
-Under active development — Sequential Downloader (V0).
+Under active development — HTTP Range & Segment Planner (Phase 2).
 
 ## Current Features
 
@@ -24,6 +24,8 @@ Under active development — Sequential Downloader (V0).
 - Graceful interruption with Ctrl+C
 - Local HTTP integration tests
 - Standard-library-only implementation
+- HTTP Range capability detection
+- Balanced byte-range segment planning
 
 ## Requirements
 
@@ -80,6 +82,10 @@ gofetch/
 │   └── downloader/
 │       ├── client.go
 │       ├── client_test.go
+│       ├── probe.go
+│       ├── probe_test.go
+│       ├── planner.go
+│       ├── planner_test.go
 │       ├── sequential.go
 │       └── sequential_test.go
 ├── .gitignore
@@ -112,8 +118,8 @@ an internet connection.
 
 - [x] Project initialization
 - [x] Sequential HTTP downloader
-- [ ] HTTP Range detection
-- [ ] Segment planner
+- [X] HTTP Range detection
+- [X] Segment planner
 - [ ] Concurrent worker pool
 - [ ] Download progress tracking
 - [ ] Retry and exponential backoff
